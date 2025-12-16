@@ -27,3 +27,15 @@ variable "sg-name" {
   type        = string
   default     = "azure-tf-sg"
 }
+
+variable "network-interface-name" {
+  description = "The name of the network interface"
+  type        = string
+  default     = "azure-tf-nic"
+}
+
+variable "public-ip-name" {
+  description = "Name of the Public IP resource"
+  type        = string
+  default     = "azure-tf-ip"
+}
