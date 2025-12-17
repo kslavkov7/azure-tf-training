@@ -47,7 +47,7 @@ resource "azurerm_network_interface" "training-nic" {
 
   ip_configuration {
     public_ip_address_id          = azurerm_public_ip.training-ip.id
-    name                          = "internal"
+    name                          = "ipconfig1"
     subnet_id                     = azurerm_subnet.training-subnet.id
     private_ip_address_allocation = "Dynamic"
   }
