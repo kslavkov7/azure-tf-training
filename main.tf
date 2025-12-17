@@ -59,3 +59,33 @@ resource "azurerm_public_ip" "training-ip" {
   resource_group_name = azurerm_resource_group.training-rg.name
   allocation_method   = "Static"
 }
+
+resource "azurerm_linux_virtual_machine" "training-vm" {
+  name                = var.vm-name
+  resource_group_name = azurerm_resource_group.training-rg.name
+  location            = azurerm_resource_group.training-rg.location
+  size                = "Standard_D2s_v3"
+
+
+
+
+  network_interface_ids = [azurerm_network_interface.training-nic.id]
+
+  admin_username                  = "azureuser"
+  admin_password                  = "Test1!:Test2"
+  disable_password_authentication = false
+
+  os_disk {
+    caching              = "ReadWrite"
+    storage_account_type = "Standard_LRS"
+  }
+
+  source_image_reference {
+    publisher = "Canonical"
+    offer     = "0001-com-ubuntu-server-jammy"
+    sku       = "22_04-lts"
+    version   = "latest"
+  }
+
+  custom_data = filebase64("cloud-init.sh")
+}

@@ -39,3 +39,9 @@ variable "public-ip-name" {
   type        = string
   default     = "azure-tf-ip"
 }
+
+variable "vm-name" {
+  description = "The name of the VM in Azure"
+  type        = string
+  default     = "azure-tf-vm"
+}
