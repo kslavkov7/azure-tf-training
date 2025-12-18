@@ -19,6 +19,20 @@ resource "azurerm_network_security_group" "training-sg" {
     source_address_prefix      = "*"
     destination_address_prefix = "*"
   }
+
+  #Uncomment the below section to enable SSH access from your workstation to the VM
+
+  #   security_rule {
+  #     name                       = "SSH-From-My-IP"
+  #     priority                   = 110
+  #     direction                  = "Inbound"
+  #     access                     = "Allow"
+  #     protocol                   = "Tcp"
+  #     source_port_range          = "*"
+  #     destination_port_range     = "22"
+  #     source_address_prefix      = "YOUR_PUBLIC_IP/32""
+  #     destination_address_prefix = "*"
+  #   }
 }
 
 resource "azurerm_virtual_network" "training-vn" {
@@ -71,9 +85,12 @@ resource "azurerm_linux_virtual_machine" "training-vm" {
 
   network_interface_ids = [azurerm_network_interface.training-nic.id]
 
-  admin_username                  = "azureuser"
-  admin_password                  = "Test1!:Test2"
-  disable_password_authentication = false
+  admin_username = "azureuser"
+  admin_ssh_key {
+    username   = "azureuser"
+    public_key = file(var.ssh-key-pub-path)
+  }
+  disable_password_authentication = true
 
   os_disk {
     caching              = "ReadWrite"

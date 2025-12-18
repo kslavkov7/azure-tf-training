@@ -9,6 +9,7 @@ What the project does:
     - Install Nginx automatically
     - Deploy a custom HTML page
 - Exposes the application via a Public IP
+- Added SSH key authentication for the VM access
 
 Prerequisites:
 - Terraform ~> 1.9.0
@@ -23,6 +24,12 @@ How to deploy:
 How to access the application:
 1) Get the Public IP by running "terraform output"
 2) Open the app in a browser by using "http://<PUBLIC-IP>
+
+How to access the VM via SSH from your workstation:
+1) Generate a private/public SSH key and edit the needed fields in the code accordingly
+2) Get the Public IP by running "terraform output"
+3) Run "ssh -i <LOCATION OF PRIVATE KEY> <USER>@<PUBLIC_IP>"
+
 
 Cleanup:
 - To remove all Azure resources run "terraform destroy" 

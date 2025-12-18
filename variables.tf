@@ -45,3 +45,9 @@ variable "vm-name" {
   type        = string
   default     = "azure-tf-vm"
 }
+
+variable "ssh-key-pub-path" {
+  description = "The path to where the public ssh key is located"
+  type        = string
+  default     = "/Users/kslavkov7/.ssh/azure_tf.pub"
+}
