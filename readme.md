@@ -6,8 +6,8 @@ What the project does:
 - Configures a Network Security Group allowing HTTP (port 80)
 - Provisions a Linux Virtual Machine (Ubuntu 22.04)
 - Uses cloud-init (custom_data) to:
-- Install Nginx automatically
-- Deploy a custom HTML page
+    - Install Nginx automatically
+    - Deploy a custom HTML page
 - Exposes the application via a Public IP
 
 Prerequisites:
