@@ -28,8 +28,8 @@ How to access the application:
 How to access the VM via SSH from your workstation:
 1) Generate a private/public SSH key and edit the needed fields in the code accordingly
 2) Get the Public IP by running "terraform output"
-3) Run "ssh -i <LOCATION OF PRIVATE KEY> <USER>@<PUBLIC_IP>"
+3) Run "ssh -i <PRIVATE-KEY-LOCATION> <USER>@<PUBLIC_IP>"
 
 
 Cleanup:
-- To remove all Azure resources run "terraform destroy" 
+- To remove all Azure resources run "terraform destroy"
